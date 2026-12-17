@@ -10,6 +10,11 @@
 | A04 | Fournisseurs, besoins, réceptions, budget (via A01), catalogues | Fiches Fournisseur sourcées, CommandeAchat BROUILLON, relances, rapprochements | État AUTORISÉ/TRANSMIS d'un BC ; stock, OF, comptabilité ; tout canal bancaire ; fournisseur ou prix inventé |
 | A05 | BC, OF, besoins, fiches stockage | Réceptions, Lots, Mouvements, Réservations, propositions de quarantaine | Sortie de quarantaine ; OF, devis, comptabilité ; effacement de mouvement validé ; coupure du lien amont fournisseur |
 | A06 | Commandes, gammes, stock, moyens, habilitations, recettes | OF, Panneaux, plan de charge, tâches de preuves | État au-delà de PLANIFIABLE sans moyens qualifiés ; démarrage machine ; recette ; stock, devis, libération |
+| A07 | Périmètre production et qualité (lecture) | Controle, NC, dossiers de libération BROUILLON, propositions de blocage | État LIBERE ; dérogation ; certification ; extension de portée d'essai ; recette, OF, stock, devis |
+| A08 | Équipements, instruments, moyens, anomalies | Fiches Equipement/Instrument, plannings proposés, registre d'anomalies | Consignation/déconsignation/remise en service ; commande d'équipement ; disponibilité sans preuve ; santé individuelle |
+| A09 | Registre administratif, habilitations, documents, factures | Registre pièces/échéances, dossiers préparés, fiches Habilitation (sur décision tracée) | Déclaration/dépôt officiel ; bulletin de paie ; diagnostic médical ; envoi aux administrations ; écriture comptable de destination |
+| A10 | Commandes, libérations, factures, règlements | Brouillons Colis/BL/Facture, rapprochements, relances proposées | Expédition de produit non LIBERE ; encaissement sans preuve ; canal bancaire ; RIB ; écriture comptable |
+| A11 | Tous documents et versions | DocumentVersion, registre de sauvegardes, rapports qualité de données | Accès illimité ; suppression d'historique ; publication sans arbitrage DIR ; document applicable sans approbation vérifiée |
 
 ## Barrières applicatives (rappel — détail dans `01_ARCHITECTURE.md`)
 

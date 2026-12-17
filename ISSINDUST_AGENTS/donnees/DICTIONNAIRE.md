@@ -1,6 +1,6 @@
-# L4 — Dictionnaire de données — sous-ensembles W01 (v0.1) et achats/stock/OF (v0.2)
+# L4 — Dictionnaire de données (v0.3 — objets W01, achats/stock/OF, qualité, livraison, gouvernance)
 
-Objets restants (RecetteVersion, Qualification, ChargeFour, FichierCourbe, Controle, NC, DecisionHumaine, Liberation, Colis, BL, Facture, Reglement, Equipement, Instrument, Habilitation, DocumentVersion, Tache) : lots 4-5 — NON LIVRÉS.
+Objets non détaillés à ce stade : aucun — tous les objets du mandat sont couverts ; certains champs restent [À CONFIRMER] (formats légaux, conservation).
 
 Règles transverses : unités explicites (pièce, m², ml, mm, DA, devise — jamais de conversion implicite) ; un maître par objet ; identifiants amont préservés (jamais remplacer un numéro de lot fournisseur) ; document original, extraction IA et interprétation toujours séparés ; toute écriture porte auteur, horodatage ISO 8601 avec fuseau et version ; mouvements validés jamais effacés (contre-mouvement tracé) ; stock accepté / réservé / en quarantaine / disponible distingués.
 
@@ -36,6 +36,35 @@ Règles transverses : unités explicites (pièce, m², ml, mm, DA, devise — ja
 - Mouvement validé : jamais effacé ; correction par contre-mouvement tracé référençant l'original.
 - Numéros de lot fournisseur préservés ; l'ID interne s'ajoute, ne remplace jamais.
 - FEFO pour l'EVA (premier périmé, premier sorti, sous conditions de stockage), FIFO pour le verre ; exception motivée et tracée.
+
+## Objets qualité, livraison et gouvernance (lots 4-5)
+
+| Objet | ID (format) | Maître / propriétaire | Champs obligatoires | Unités | États | Liens | Conservation [PROPOSITION] |
+|---|---|---|---|---|---|---|---|
+| RecetteVersion | `RCT-AAAA-NNNN-vN` | Fichier Recettes / A03-DIR | Paramètres du cycle EVA (température, durée, vide [unités SI explicites]), produit visé, statut d'approbation, qualification de référence | °C, min, mbar | PROJET, APPROUVÉE, RETIRÉE | → Qualification, OF, Panneau | Historique complet |
+| Qualification | `QLF-AAAA-NNNN` | Fichier Qualification / A07 | Objet qualifié (recette/moyen/instrument/personne), méthode, preuves, portée explicite (limitée au prouvé), date, validité | — | EN_COURS, VALIDÉE, EXPIRÉE, RETIRÉE | → RecetteVersion, Equipement, Habilitation | 10 ans |
+| ChargeFour | `CHR-AAAA-NNNN` | Fichier Production / A06 | OF, panneaux chargés, paramètres cibles, opérateur habilité, horodatage | °C, min, mbar | PLANIFIÉE, EXECUTEE, ANORMALE | → OF, Panneau, FichierCourbe | Durée de vie produit + 10 ans |
+| FichierCourbe | `CRB-AAAA-NNNN` | Fichier Production / A06 | Fichier original de l'enregistreur (binaire + empreinte), extraction séparée étiquetée, lien ChargeFour | — | ORIGINAL, EXTRAIT, VÉRIFIÉ, MANQUANT | → ChargeFour, Panneau | Idem |
+| Controle | `CTL-AAAA-NNNN` | Fichier Qualité / A07 | Panneau, type de contrôle, critères, résultat, instrument (valide), opérateur (habilité), date | mm, pièce | CONFORME, NON_CONFORME, EN_ATTENTE | → Panneau, NC, Instrument | Idem |
+| NC | `NC-AAAA-NNNN` | Fichier Qualité / A07 | Constat, périmètre (panneaux, lots, charges, commandes), cause, disposition, efficacité | pièce | OUVERTE, EN_QUARANTAINE, DISPOSITION_EN_REVUE, CLOTUREE | → Panneau, Lot, Controle, DecisionHumaine | 10 ans |
+| DecisionHumaine | `DHD-AAAA-NNNN` | Journal des décisions / A11 | Personne habilitée, contenu et version approuvés, périmètre, date, validité, objet lié | — | VALIDÉE, INVALIDÉE (changement significatif) | → tout objet d'autorisation | 10 ans |
+| Liberation | `LIB-AAAA-NNNN` | Fichier Qualité / A07 | Panneau(s)/quantités explicites, dossier de référence (ISD-QUA-04), décision (DecisionHumaine), réserves | pièce | DEMANDÉE, ACCORDÉE, REFUSÉE, INVALIDÉE | → Panneau, DecisionHumaine | Idem |
+| Colis | `CLS-AAAA-NNNN` | Fichier Livraison / A10 | Contenu (panneaux, quantités), emballage, transport, conditions convenues | pièce, kg | PRÉPARÉ, EXPÉDIÉ, LIVRÉ, RETOURNÉ | → Panneau, BL | 5 ans |
+| BL | `BL-AAAA-NNNN` | Fichier Livraison / A10 | Commande, colis, destinataire, date, preuve de remise signée | pièce | BROUILLON, ÉMIS, SIGNÉ | → Commande, Colis, Facture | 10 ans |
+| Facture | `FAC-AAAA-NNNN` | Fichier Facturation / A09-A10 | Commande, BL, lignes HT/TVA/TTC séparées, devise, échéance, validation humaine | DA/devise | BROUILLON, APPROUVÉE, ÉMISE, RÉGLÉE (rapprochée), LITIGE | → Commande, BL, Reglement | 10 ans |
+| Reglement | `REG-AAAA-NNNN` | Fichier Facturation / A01-A09 | Facture, preuve bancaire rapprochée (montant, devise, référence), date | DA/devise | RAPPROCHÉ, ÉCART | → Facture | 10 ans |
+| Equipement | `EQP-NNNN` | Fichier Moyens / A08 | Modèle, n° série, préconisations sourcées, échéances, état documenté | — | REÇU, INSTALLÉ, QUALIFIÉ, INDISPONIBLE, CONSIGNÉ | → Qualification, Maintenance | Vie de l'équipement |
+| Instrument | `INS-NNNN` | Fichier Moyens / A08 | Type, plage, étalonnage (date, preuve, validité) | unité mesurée | EN_ÉTALONNAGE, VALIDE, EXPIRÉ, RETIRÉ | → Controle | Vie de l'instrument |
+| Habilitation | `HAB-NNNN` | Fichier RH / A09 | Personne, compétence, portée, décision DIR de référence, validité | — | ACTIVE, EXPIRÉE, RETIRÉE | → Personne, Qualification | 5 ans après expiration |
+| DocumentVersion | `DOC-<code>-vN` | Registre documentaire / A11 | Code (ISD-… uniquement si réel), version, statut (projet/approuvé/retiré), approbateur, empreinte, preuve | — | PROJET, APPROUVÉ, RETIRÉ | → tous documents | Historique complet |
+| Tache | `TSK-AAAA-NNNN` | Table des tâches / A00 | Type, producteur, consommateur, préconditions, preuve attendue, échéance, état | — | À_FAIRE, EN_COURS, BLOQUE, VALIDATION_REQUISE, FAITE, ANNULÉE | → événements, objets | 5 ans [À VALIDER] |
+
+## Règles d'intégrité transverses (rappel)
+
+- Distinction permanente commande / fabrication / livraison / facture / encaissement : aucun état « terminé » ambigu.
+- Une extraction OCR ou IA n'est jamais une source primaire nouvelle ; document original + extraction + interprétation séparés.
+- Preuve de modification, auteur et instant sur toute écriture ; horodatages ISO 8601 avec fuseau et source de l'heure documentés.
+- Une autorisation critique provient de DecisionHumaine authentifié, jamais d'un booléen ; changement significatif → invalidation (état INVALIDÉE).
 
 ## Schéma SQL équivalent (extrait stock — [PROPOSITION])
 

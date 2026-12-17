@@ -18,11 +18,18 @@ Format : version | élément | état (états autorisés : PROPOSÉ, SPÉCIFIÉ, 
 | 0.2 | Prompts A04, A05, A06 (`agents/`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | Lot 3 — non validés par DIR |
 | 0.2 | Dictionnaire achats/stock/OF (`donnees/DICTIONNAIRE.md`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | 10 objets de plus ; reste lots 4-5 |
 | 0.2 | Workflows W02, W03 (`workflows/`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | Barrière « aucun lancement sans moyens qualifiés » intégrée |
+| 0.3 | Prompts A01, A07, A08, A09, A10, A11 (`agents/`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | 12/12 prompts spécifiés — aucun validé ni activé |
+| 0.3 | Dictionnaire qualité/livraison/gouvernance (`donnees/DICTIONNAIRE.md`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | 28 objets du mandat couverts |
+| 0.3 | Workflows W04–W13 (`workflows/`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | W05-W07-W09 conditionnels aux moyens non reçus |
+| 0.3 | L8 Tableau de bord (`08_TABLEAU_DE_BORD.md`) | PROPOSÉ | 2025-12-17 | Session de conception | 16 indicateurs, seuils à approuver, ND par défaut |
+| 0.3 | L9 Mise en service (`09_DEPLOIEMENT.md`) | PROPOSÉ | 2025-12-17 | Session de conception | Phases P0-P4, GO/NO-GO, retours arrière, durées = ESTIMATIONS |
+| 0.3 | L11 Guide dirigeant (`10_GUIDE_DIRIGEANT.md`) | PROPOSÉ | 2025-12-17 | Session de conception | Fréquences = propositions organisationnelles |
 
 ## Livrables restants
 
-- Lot 4 : prompts A07, A08, workflows W05, W06, W07, W09, W10, W12, objets RecetteVersion, Qualification, ChargeFour, FichierCourbe, Controle, NC, Liberation.
-- Lot 4 : prompts A07, A08, workflows W05, W06, W07, W09, W10, W12.
-- Lot 5 : prompts A01, A09, A10, A11, workflows W04, W08, W11, W13, objets Colis, BL, Facture, Reglement, Equipement, Instrument, Habilitation, DocumentVersion, Tache, DecisionHumaine.
-- Transverses : L8 tableau de bord, L9 mise en service (GO/NO-GO), L11 guide dirigeant.
-- À fournir par DIR : documents SP-01→08, registre maître, pack SMQ, nom de l'ERP/logiciel métier, identité COM et suppléants, catalogue approuvé.
+Spécification complète livrée (L0-L11, 12 prompts, 13 workflows, 28 objets, 16 tests). Restent :
+
+- Validation DIR des prompts et de l'architecture (aucun élément validé à ce jour).
+- Exécution des tests en environnement d'isolation — actuellement tous NON EXÉCUTÉS.
+- À fournir par DIR : documents SP-01→08, registre maître, pack SMQ, nom de l'ERP/logiciel métier, identité COM et OP1/OP2/SEC, habilitations réelles, catalogue approuvé, choix d'hébergement, arbitrage SP-04.
+- À créer par DIR si retenu : déploiement sur plateforme (sur approbation séparée).
