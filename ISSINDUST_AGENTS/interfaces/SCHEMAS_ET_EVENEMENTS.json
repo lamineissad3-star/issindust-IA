@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "description": "Contrat d'interagents ISSINDUST v1.0 - specifie, non deploye. Placeholders <> interdits dans les valeurs reelles.",
+    "status": "SPECIFIE_NON_TESTE",
+    "environment_note": "Toute donnee de test porte TEST - SANS EFFET REEL et reste separee de la production."
+  },
+  "envelope": {
+    "schema_version": "1.0",
+    "environment": "<TEST_SANS_EFFET_REEL | PRODUCTION>",
+    "event_id": "<identifiant unique genere par le systeme>",
+    "event_type": "<type liste dans events[]>",
+    "occurred_at": "<horodatage ISO 8601 avec fuseau>",
+    "correlation_id": "<identifiant du flux commande>",
+    "causation_id": "<evenement precedent ou null>",
+    "idempotency_key": "<cle calculee et stable pour cette operation>",
+    "producer": "<A00..A11>",
+    "consumer": "<A00..A11 ou ROLE_HUMAIN>",
+    "entity_type": "<type d'objet du dictionnaire>",
+    "entity_id": "<identifiant reel ou identifiant de test isole>",
+    "expected_entity_version": "<version attendue>",
+    "source_refs": ["<document / version / preuve>"],
+    "data_classification": "<PUBLIC | INTERNE | CONFIDENTIEL>",
+    "requested_action": "<action demandee>",
+    "approval_required": true,
+    "approval_ref": "<reference DecisionHumaine authentifiee ou null>",
+    "status": "<PENDING_VALIDATION | ACCEPTED | REJECTED | EXECUTED | FAILED>",
+    "blocking_issues": [],
+    "payload": {}
+  },
+  "rules": {
+    "1_schema": "Message non conforme au schema → file d'exceptions, jamais ignore silencieusement.",
+    "2_idempotence": "idempotency_key = fonction deterministe (type + entite + version + action). Cle deja traitee → accuse renvoye, aucun effet repete (pas d'achat, mouvement, message externe double).",
+    "3_access": "Controle d'acces cote outil : producteur emis seulement ses types declares ; consommateur lit seulement son perimetre.",
+    "4_version": "expected_entity_version obligatoire sur toute ecriture ; decalage → conflit en exception, pas d'ecrasement concurrent.",
+    "5_authorization": "Autorisation critique = reference a un enregistrement DecisionHumaine authentifie (personne habilitee + contenu/version + perimetre + date + validite), jamais un booleen pose par un agent. Changement significatif → invalidation de l'approbation precedente.",
+    "6_delivery": "Accuse de reception pour chaque evenement ; reprise limitee des erreurs transitoires (proposition : 3 tentatives espacees, seuil a approuver) ; au-dela, tache conservee en exception, pilote prevenu. Aucune promesse 'exactement une fois' technique : effet metier unique verifie malgre les doublons.",
+    "7_no_connector": "En l'absence de connecteur : echange manuel controle (export/import CSV-JSON avec verification de schema et accuse humain), nomine comme tel. Jamais simule en synchronisation reelle."
+  },
+  "events_mvp": [
+    {"type": "request.received", "producer": "A00", "consumer": "A02", "precondition": "Demande enregistree", "effect": "Qualification lancee"},
+    {"type": "request.qualified", "producer": "A02", "consumer": "A00", "precondition": "Completude verifiee ou manques listes", "effect": "Suite du flux"},
+    {"type": "feasibility.review_requested", "producer": "A02", "consumer": "A03", "precondition": "Donnees techniques completes ou manques listes", "effect": "Analyse faisabilite"},
+    {"type": "feasibility.review_completed", "producer": "A03", "consumer": "A02", "precondition": "Plan verifie, gammes et metrages proposes", "effect": "Brouillon devis possible"},
+    {"type": "quote.draft_ready", "producer": "A02", "consumer": "A00", "precondition": "Devis BROUILLON complet avec HT/TVA/TTC separes", "effect": "Revue COM + contre-verification DIR"},
+    {"type": "quote.approved", "producer": "DIR/COM", "consumer": "A00", "precondition": "RevueContrat enregistree", "effect": "Devis transmissible"},
+    {"type": "order.accepted", "producer": "DIR", "consumer": "A00", "precondition": "Commande + acompte selon conditions [A CONFIRMER]", "effect": "OF brouillon"},
+    {"type": "materials.shortage_detected", "producer": "A05", "consumer": "A04", "precondition": "Stock disponible < besoin reservations", "effect": "Tache consultation fournisseurs"},
+    {"type": "purchase.approved", "producer": "DIR", "consumer": "A04", "precondition": "Budget verifie", "effect": "BC en brouillon transmissible"},
+    {"type": "receipt.recorded", "producer": "A05", "consumer": "A00/A06", "precondition": "Reception + controle quantite/etat", "effect": "Lots crees, stock accepte/quarantaine"},
+    {"type": "lot.quarantined", "producer": "A05/A07", "consumer": "A06", "precondition": "Anomalie constatee", "effect": "Encours identifies, blocage"},
+    {"type": "of.ready_for_review", "producer": "A06", "consumer": "A03/A07", "precondition": "OF complet, recette versionnee", "effect": "Revue avant lancement"},
+    {"type": "cycle.evidence_received", "producer": "OP2/A06", "consumer": "A07", "precondition": "ISD-PRD-09 complete + courbe liee", "effect": "Dossier controle"},
+    {"type": "quality.release_requested", "producer": "A07", "consumer": "ROLE_HUMAIN", "precondition": "Dossier ISD-QUA-04 pret", "effect": "Decision humaine"},
+    {"type": "quality.release_authorized", "producer": "ROLE_HUMAIN", "consumer": "A10", "precondition": "Decision enregistree", "effect": "Pret expedition"},
+    {"type": "shipment.authorized", "producer": "A10", "consumer": "A00", "precondition": "Liberation + emballage + transport", "effect": "BL brouillon"},
+    {"type": "invoice.approved", "producer": "A09/A10", "consumer": "A01", "precondition": "Rapprochement BL/facture", "effect": "Facturation"},
+    {"type": "payment.reconciled", "producer": "A01", "consumer": "A00", "precondition": "Preuve de reglement rapprochee", "effect": "Tresorerie, relances proposees"},
+    {"type": "nc.opened", "producer": "TOUS", "consumer": "A07", "precondition": "Ecart constate", "effect": "ISD-QUA-05, disposition humaine"},
+    {"type": "integration.failed", "producer": "SUPERVISION", "consumer": "A00/A11", "precondition": "Echec technique", "effect": "Exception + rapprochement avant nouvelle tentative"}
+  ]
+}
