@@ -7,6 +7,9 @@
 | A00 | Tous les maîtres (besoin de routage) | Table événements/tâches, file d'exceptions, rapport dirigeant | Écriture maîtres métier ; données paie/bancaires/médicales ; fonctions de sécurité ; commande d'équipement ; validation de ses propres demandes critiques |
 | A02 | Clients, Demandes, Devis, Revues, plans, catalogue (si approuvé) | Fiches Client, Demande, DevisVersion BROUILLON, brouillon RevueContrat | Envoi au client ; états APPROUVÉ/TRANSMIS/ACCEPTÉ ; prix du catalogue ; stock, production, comptabilité ; paie/banque |
 | A03 | Plans, catalogue, moyens, recettes | Brouillons faisabilité, gammes, calculs de métrage | Devis (lecture), Commande, Stock, recette approuvée ; validation de performance ou solution structurelle |
+| A04 | Fournisseurs, besoins, réceptions, budget (via A01), catalogues | Fiches Fournisseur sourcées, CommandeAchat BROUILLON, relances, rapprochements | État AUTORISÉ/TRANSMIS d'un BC ; stock, OF, comptabilité ; tout canal bancaire ; fournisseur ou prix inventé |
+| A05 | BC, OF, besoins, fiches stockage | Réceptions, Lots, Mouvements, Réservations, propositions de quarantaine | Sortie de quarantaine ; OF, devis, comptabilité ; effacement de mouvement validé ; coupure du lien amont fournisseur |
+| A06 | Commandes, gammes, stock, moyens, habilitations, recettes | OF, Panneaux, plan de charge, tâches de preuves | État au-delà de PLANIFIABLE sans moyens qualifiés ; démarrage machine ; recette ; stock, devis, libération |
 
 ## Barrières applicatives (rappel — détail dans `01_ARCHITECTURE.md`)
 

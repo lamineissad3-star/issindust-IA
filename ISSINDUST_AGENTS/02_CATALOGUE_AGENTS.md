@@ -19,6 +19,9 @@ Rôles cibles A00–A11 (définitions dans le mandat ISSINDUST). Regroupement MV
 | A00 Orchestrateur | `agents/A00_ORCHESTRATEUR.md` | SPÉCIFIÉ |
 | A02 Commercial | `agents/A02_COMMERCIAL.md` | SPÉCIFIÉ |
 | A03 Méthodes | `agents/A03_METHODES.md` | SPÉCIFIÉ |
-| A01, A04–A11 | lots 3 à 5 | NON LIVRÉ — lot suivant |
+| A04 Achats | `agents/A04_ACHATS.md` | SPÉCIFIÉ |
+| A05 Stocks | `agents/A05_STOCKS.md` | SPÉCIFIÉ |
+| A06 Planification | `agents/A06_PLANIFICATION.md` | SPÉCIFIÉ |
+| A01, A07–A11 | lots 4 à 5 | NON LIVRÉ — lot suivant |
 
 Aucun rôle de contrôle critique ne disparaît : A07 est maintenu comme rôle distinct et logiquement séparé de la production, activé au lot 4.

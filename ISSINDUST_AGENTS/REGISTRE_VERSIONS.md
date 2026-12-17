@@ -15,11 +15,14 @@ Format : version | élément | état (états autorisés : PROPOSÉ, SPÉCIFIÉ, 
 | 0.1 | Workflow W01 (`workflows/W01_DEMANDE_A_DEVIS.md`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | Validé temporairement comme premier flux |
 | 0.1 | Droits et validations (`controles/DROITS_ET_VALIDATIONS.md`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | Contre-vérification DIR exigée |
 | 0.1 | Plan de recette (`tests/PLAN_RECETTE.md`) | NON EXÉCUTÉ (16 cas) | 2025-12-17 | Session de conception | Protocoles livrés, aucun PASS fictif |
+| 0.2 | Prompts A04, A05, A06 (`agents/`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | Lot 3 — non validés par DIR |
+| 0.2 | Dictionnaire achats/stock/OF (`donnees/DICTIONNAIRE.md`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | 10 objets de plus ; reste lots 4-5 |
+| 0.2 | Workflows W02, W03 (`workflows/`) | SPÉCIFIÉ | 2025-12-17 | Session de conception | Barrière « aucun lancement sans moyens qualifiés » intégrée |
 
 ## Livrables restants
 
-- Lot 3 : modèles de données achats/stock/OF, prompts A04, A05, A06, workflows W02, W03.
+- Lot 4 : prompts A07, A08, workflows W05, W06, W07, W09, W10, W12, objets RecetteVersion, Qualification, ChargeFour, FichierCourbe, Controle, NC, Liberation.
 - Lot 4 : prompts A07, A08, workflows W05, W06, W07, W09, W10, W12.
-- Lot 5 : prompts A01, A09, A10, A11, workflows W04, W08, W11, W13.
+- Lot 5 : prompts A01, A09, A10, A11, workflows W04, W08, W11, W13, objets Colis, BL, Facture, Reglement, Equipement, Instrument, Habilitation, DocumentVersion, Tache, DecisionHumaine.
 - Transverses : L8 tableau de bord, L9 mise en service (GO/NO-GO), L11 guide dirigeant.
 - À fournir par DIR : documents SP-01→08, registre maître, pack SMQ, nom de l'ERP/logiciel métier, identité COM et suppléants, catalogue approuvé.
